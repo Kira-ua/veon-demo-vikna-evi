@@ -1,0 +1,95 @@
+---
+import Section from "./Section.astro";
+// Steps and terms: W-F016 (виробництво 3–5 днів), company.products_services (монтаж «за 1 годину», гарантія до 10 років).
+const steps = [
+  { value: "Замір", label: "Замірник приїздить і знімає розміри прорізу." },
+  { value: "3–5 днів", label: "Виробництво конструкції під ваш розмір." },
+  { value: "1 година", label: "Монтаж одного вікна." },
+  { value: "до 10 років", label: "Гарантія на вікна." },
+];
+---
+<Section id="process" class="section process">
+  <div class="container">
+    <div class="section__head">
+      <h2>Від заміру до гарантії</h2>
+      <p class="section__lead">Як усе відбувається і скільки чекати на кожному кроці.</p>
+    </div>
+
+    <ol class="ruler" data-reveal>
+      {steps.map((s, i) => (
+        <li class="ruler__step" style={`--i:${i}`}>
+          <span class="ruler__mark" aria-hidden="true"></span>
+          <p class="ruler__value num">{s.value}</p>
+          <p class="ruler__label">{s.label}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  /* Effect 3 «Лінійка часу»: a graduated scale with four marks */
+  .ruler {
+    --scale-gap: 2rem;
+    position: relative;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter);
+    padding-top: var(--s-5);
+  }
+  .ruler::before, .ruler::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  /* the scale: minor ticks every 24 px, a major one every 120 px */
+  .ruler::before {
+    top: 0; height: 28px;
+    background:
+      repeating-linear-gradient(to right, var(--color-text) 0 1px, transparent 1px 120px) top left / 100% 28px no-repeat,
+      repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px 24px) top left / 100% 14px no-repeat;
+    border-top: 2px solid var(--color-text);
+  }
+  /* the fill running along the scale */
+  .ruler::after {
+    top: 0; height: 6px; background: var(--color-sky);
+    transform-origin: left center;
+  }
+  .ruler__step { position: relative; display: grid; gap: var(--s-1); align-content: start; }
+  .ruler__mark {
+    position: absolute; left: 0; top: calc(-1 * var(--s-5));
+    width: 3px; height: calc(var(--s-5) - var(--s-2)); background: var(--color-deep);
+  }
+  .ruler__value {
+    font-family: var(--font-display); font-variation-settings: "SHRP" 60; font-weight: 700;
+    font-size: var(--fs-xxl); line-height: 1; letter-spacing: var(--track-display); color: var(--color-deep);
+    padding-left: var(--s-2);
+  }
+  .ruler__label { color: var(--color-muted); max-width: 16rem; padding-left: var(--s-2); }
+
+  @media (max-width: 1023.98px) {
+    .ruler__value { font-size: var(--fs-xl); }
+  }
+  @media (max-width: 767.98px) {
+    .ruler { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding-top: 0; padding-left: var(--s-5); }
+    .ruler::before {
+      top: 0; bottom: 0; left: 0; right: auto; width: 28px; height: auto;
+      border-top: 0; border-left: 2px solid var(--color-text);
+      background:
+        repeating-linear-gradient(to bottom, var(--color-text) 0 1px, transparent 1px 120px) top left / 28px 100% no-repeat,
+        repeating-linear-gradient(to bottom, var(--color-line) 0 1px, transparent 1px 24px) top left / 14px 100% no-repeat;
+    }
+    .ruler::after { top: 0; bottom: 0; left: 0; right: auto; width: 6px; height: auto; transform-origin: center top; }
+    .ruler__mark { left: calc(-1 * var(--s-5)); top: .6rem; width: calc(var(--s-5) - var(--s-2)); height: 3px; }
+    .ruler__value, .ruler__label { padding-left: 0; }
+  }
+
+  .ruler[data-reveal] { transition: none; }
+  :global(.js) .ruler[data-reveal]:not(:global(.is-visible)) { opacity: 1; transform: none; }
+  .ruler::after { transition: transform 900ms var(--ease-out); }
+  :global(.js) .ruler:not(:global(.is-visible))::after { transform: scaleX(0); }
+  :global(.js) .ruler:not(:global(.is-visible)) .ruler__mark { opacity: 0; }
+  .ruler__mark { transition: opacity 300ms var(--ease-out); transition-delay: calc(200ms + var(--i, 0) * 80ms); }
+  @media (max-width: 767.98px) {
+    .ruler::after { transition-duration: 600ms; }
+    :global(.js) .ruler:not(:global(.is-visible))::after { transform: scaleY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .ruler:not(:global(.is-visible))::after { transform: none; }
+    :global(.js) .ruler:not(:global(.is-visible)) .ruler__mark { opacity: 1; }
+  }
+</style>

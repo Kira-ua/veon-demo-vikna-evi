@@ -1,0 +1,24 @@
+---
+// Logo «ВІКНА EVi» — SVG REconstruction from audit/screens/home-ua-desktop-1440-fold.jpg.
+// TODO: потрібен оригінальний векторний логотип від клієнта (рішення клієнта, concept.md §8); замінити цей файл.
+interface Props { tone?: "light" | "dark"; class?: string; }
+const { tone = "light", class: cls } = Astro.props;
+---
+<svg class:list={["logo", `logo--${tone}`, cls]} viewBox="0 0 132 60" width="132" height="60" aria-hidden="true" focusable="false">
+  <g class="logo__lines" fill="none" stroke-width="1">
+    <path d="M3 0V26" />
+    <path d="M0 20.5H131" />
+    <path d="M118.5 3V58" />
+  </g>
+  <text class="logo__small" x="8" y="15">ВІКНА</text>
+  <text class="logo__big" x="4" y="57">EVi</text>
+</svg>
+
+<style>
+  .logo { display: block; width: auto; height: 44px; overflow: visible; }
+  .logo__lines { stroke: var(--color-logo-grey); opacity: .7; }
+  .logo__small { font-family: var(--font-body); font-weight: 600; font-size: 11.5px; letter-spacing: .32em; fill: var(--color-logo-grey); }
+  .logo__big { font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -.02em; fill: var(--color-sky); }
+  .logo--dark .logo__lines { stroke: var(--color-on-night-muted); }
+  .logo--dark .logo__small { fill: var(--color-on-night-muted); }
+</style>

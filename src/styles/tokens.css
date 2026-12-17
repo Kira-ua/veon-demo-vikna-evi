@@ -1,0 +1,73 @@
+/* Hallmark · shape: rama-stulky · genre: modern-minimal · theme: custom · job: hire · idea: "Замірний лист: усе, що EVI обіцяє, — виміряна величина, накреслена лініями логотипа" · vibe: "точний, світлий, інженерний, впевнений"
+ * paper: #FFFFFF · accent: #FF7F27 · display: Geologica · body: IBM Plex Sans · hero: блакитне поле в білій рамі, стулка H1 і стулка величин з кнопкою дзвінка · nav: одна лінія, 5 якорів, телефон · footer: нічний блок контактів по містах · imagery: none · signature: вікна в цінах у реальному масштабі з розмірними лініями
+ * axes: light/geometric-sans/chromatic-orange · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (немає фото клієнта), тому сторінку несуть креслення в масштабі, рама-профіль і типографіка; фото команди — заглушки-стулки з підписом «зображення клієнта» */
+/* Hallmark · waive 7b · --color-bg #FFFFFF is the approved paper in design/concept.md · pure white paper is the colour of the PVC window frame profile; the hero frame and the sash gaps are drawn with this white, so tinting the paper would erase the frame */
+/* Hallmark · waive 39b · hero call button 64px, two lines · the hero call control shows the phone number as its own line, so a visitor reads (050) 413 92 66 before tapping; every other control stays at 44 to 52px */
+/* Hallmark · waive 44c · hero has no photo, the narrow sash is the measured side · the hero carries no image: the narrow sash holds the call actions on top and the office hours pinned to its foot, so the hours share one baseline with the three measured values across the big sash */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts) only. */
+:root {
+  /* Палітра (concept.md §8) */
+  --color-bg: #FFFFFF;          /* paper: фон, рама-профіль */
+  --color-glass: #EAF4FA;       /* світле скло: prices, team, стулки directions */
+  --color-sky: #3AA8E0;         /* фірмовий блакитний: поле першого екрана, лінії креслень; ніколи під білим текстом */
+  --color-deep: #0B5A8C;        /* числа, посилання, розмірні позначки на світлому */
+  --color-night: #0A3550;       /* contacts, футер */
+  --color-text: #13212B;        /* ink */
+  --color-muted: #4A5B67;       /* другорядний текст */
+  --color-accent: #FF7F27;      /* лише дія «Подзвонити» */
+  --color-accent-hover: #F2690F;
+  --color-accent-ink: #13212B;  /* текст на помаранчевому (6,5:1) */
+  --color-line: #B9DCEF;        /* креслярські лінії (декор) */
+  --color-on-night: #FFFFFF;
+  --color-on-night-muted: #9FD3EE;
+  --color-logo-grey: #6E7A83;   /* сірий «ВІКНА» логотипа (реконструкція за скриншотом) */
+
+  /* Шрифти */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Plex Fallback", system-ui, sans-serif;
+
+  /* Шкала: 15 / 18 / 24 / 36 / 56 + H1 */
+  --fs-s: 0.9375rem;
+  --fs-m: 1.125rem;
+  --fs-l: 1.5rem;
+  --fs-xl: clamp(1.75rem, 1.2rem + 1.8vw, 2.25rem);
+  --fs-xxl: clamp(2.5rem, 1.6rem + 3vw, 3.5rem);
+  --fs-h1-max: 4.75rem;
+  --lh-display: 1.05;
+  --lh-text: 1.55;
+  --track-display: -0.02em;
+
+  /* Ритм на основі 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --section-y: clamp(4rem, 2.6rem + 5vw, 6.5rem);
+  --gutter: 1.5rem;
+
+  /* Рама-профіль і лінії */
+  --frame: clamp(10px, 0.4rem + 0.6vw, 16px);
+  --hairline: 1px;
+  --radius: 4px;
+
+  /* Контейнер: 1280 + поля 80/20 */
+  --container: 1280px;
+  --space: clamp(1.25rem, -0.2rem + 6vw, 5rem);
+
+  /* Шапка */
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  /* Брейкпоінти (у медіазапитах — числами): 768 планшет, 1120 повна шапка */
+
+  /* Рух */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+}
+@media (max-width: 1119.98px) {
+  :root { --header-h: 60px; }
+}

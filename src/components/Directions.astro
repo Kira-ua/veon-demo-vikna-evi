@@ -1,0 +1,102 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { directions, futureNote } from "../data/company";
+---
+<Section id="directions" class="section directions">
+  <div class="container">
+    <div class="section__head">
+      <h2>Що ми робимо</h2>
+      <p class="section__lead">Від одного вікна до скління альтанки: оберіть свій напрям.</p>
+    </div>
+
+    <ul class="frame" data-rec="W-R012">
+      {directions.map((d) => (
+        <li class:list={["sash", `sash--${d.size}`]}>
+          <div class="sash__pane">
+            <h3 class="sash__title"><FutureLink note={futureNote} class="sash__link">{d.title}</FutureLink></h3>
+            <p class="sash__text">{d.text}</p>
+            <span class="sash__handle" aria-hidden="true"></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  /* «Багатостулкова рама»: white profile gaps between glass sashes; the whole sash is the target */
+  .frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--frame);
+    padding: var(--frame);
+    background: var(--color-bg);
+    outline: var(--hairline) solid var(--color-line);
+  }
+  .frame::before {
+    content: ""; position: absolute; left: -2rem; right: -2rem; bottom: -1px; height: 1px; background: var(--color-sky); pointer-events: none;
+  }
+  .sash { position: relative; min-width: 0; }
+  .sash--l:nth-child(1) { grid-column: span 7; }
+  .sash--l:nth-child(2) { grid-column: span 5; }
+  .sash--s { grid-column: span 3; }
+
+  .sash__pane {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column; gap: var(--s-2);
+    padding: var(--s-4) var(--s-4) var(--s-4) var(--s-3);
+    background: var(--color-glass);
+    box-shadow: inset 0 0 0 8px var(--color-glass), inset 0 0 0 9px var(--color-line);
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  /* One rule for every sash: title at the same height from the top, handle in the top right corner, no empty foot */
+  .sash__pane { justify-content: flex-start; padding: var(--s-5) var(--s-5) var(--s-4) var(--s-3); }
+  .sash--l .sash__pane { padding: calc(var(--s-5) + var(--s-4)) var(--s-5) var(--s-4) var(--s-4); }
+
+  .sash__title { font-size: var(--fs-l); font-weight: 600; }
+  .sash--l .sash__title { font-size: var(--fs-xl); }
+  .sash__text { color: var(--color-muted); font-size: var(--fs-s); max-width: 28rem; }
+  .sash--l .sash__text { font-size: var(--fs-m); }
+
+  /* FutureLink stretched over the whole sash */
+  .sash :global(.sash__link) { position: static; color: var(--color-text); text-decoration: none; min-height: 0; }
+  .sash :global(.sash__link)::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .sash :global(.sash__link .future-link__note) { left: auto; right: var(--s-3); top: var(--s-3); transform: translateY(-4px); font-family: var(--font-body); font-weight: 400; letter-spacing: 0; }
+  .sash :global(.sash__link:hover .future-link__note), .sash :global(.sash__link:focus-visible .future-link__note) { transform: none; }
+
+  /* Window handle on the sash edge: turns when the sash «opens» */
+  .sash__handle {
+    position: absolute; right: 24px; top: 24px; width: 6px; height: 36px;
+    border-radius: 3px; background: var(--color-line);
+    transform-origin: 50% 6px;
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .sash:hover .sash__pane, .sash:has(:global(.sash__link:focus-visible)) .sash__pane {
+    transform: translateX(4px);
+    box-shadow: inset 0 0 0 8px var(--color-glass), inset 0 0 0 9px var(--color-deep);
+  }
+  .sash:hover .sash__handle, .sash:has(:global(.sash__link:focus-visible)) .sash__handle { transform: rotate(-90deg); background: var(--color-deep); }
+
+  @media (max-width: 1023.98px) {
+    .sash--l:nth-child(1), .sash--l:nth-child(2) { grid-column: span 6; }
+    .sash--s { grid-column: span 6; }
+  }
+  @media (max-width: 767.98px) {
+    .frame { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .frame::before { left: -.75rem; right: -.75rem; }
+    .sash--l:nth-child(1), .sash--l:nth-child(2) { grid-column: 1 / -1; }
+    .sash--s { grid-column: span 1; }
+    .sash--l .sash__pane { padding: var(--s-5) var(--s-4) var(--s-3) var(--s-3); }
+    .sash--s .sash__pane { padding: var(--s-4) var(--s-3) var(--s-3) var(--s-2); }
+    .sash--s .sash__title { font-size: var(--fs-m); }
+    .sash__pane { box-shadow: inset 0 0 0 6px var(--color-glass), inset 0 0 0 7px var(--color-line); }
+    .sash__handle { right: 16px; height: 28px; top: 16px; }
+    .sash--s .sash__handle { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sash:hover .sash__pane, .sash:has(:global(.sash__link:focus-visible)) .sash__pane { transform: none; }
+    .sash:hover .sash__handle { transform: none; }
+  }
+</style>

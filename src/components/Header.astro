@@ -1,0 +1,135 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { phones, mainPhone, futureNote } from "../data/company";
+
+const nav = [
+  { href: "#directions", label: "Напрями" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#process", label: "Як працюємо" },
+  { href: "#team", label: "Команда" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="W-R003">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#hero" aria-label="Вікна EVI — на початок сторінки"><Logo /></a>
+
+    <nav class="site-header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <span class="site-header__lang" data-rec="W-R007"><FutureLink note="Російська версія в розробці">RU</FutureLink></span>
+      <a class="site-header__phone num" href={mainPhone.href}>{mainPhone.display}</a>
+      <a class="btn btn--call btn--small site-header__call" href={mainPhone.href}>Подзвонити</a>
+      <a class="site-header__icon" href={mainPhone.href} aria-label={`Подзвонити ${mainPhone.display}`}><PhoneIcon /></a>
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__bars" aria-hidden="true"><span></span><span></span></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню сторінки">
+            <ul class="menu__nav">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <ul class="menu__phones" aria-label="Телефони">
+            {phones.map((p) => <li><a class="num" href={p.href}>{p.display}</a></li>)}
+          </ul>
+          <p class="menu__lang"><FutureLink note={futureNote}>Російська версія</FutureLink></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (header) {
+    const onScroll = () => header.toggleAttribute("data-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  if (menu) {
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    box-shadow: inset 0 calc(-1 * var(--hairline)) 0 transparent;
+    transition: box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .site-header[data-scrolled] { box-shadow: inset 0 -2px 0 var(--color-sky); }
+  .site-header__row { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .site-header__logo { display: block; flex: none; border-radius: var(--radius); }
+  .site-header__logo :global(.logo) { height: 44px; }
+
+  .site-header__nav { margin-inline: auto; }
+  .site-header__nav ul { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+  .site-header__nav a, .menu__nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-weight: 600; font-size: var(--fs-s); text-decoration: none; color: var(--color-text); white-space: nowrap;
+    background: linear-gradient(var(--color-sky), var(--color-sky)) no-repeat left calc(100% - 8px) / 0 2px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+  }
+  .site-header__nav a:hover { background-size: 100% 2px; }
+
+  .site-header__actions { display: flex; align-items: center; gap: var(--s-3); }
+  .site-header__lang { font-size: var(--fs-s); }
+  .site-header__phone {
+    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-m);
+    color: var(--color-deep); text-decoration: none; white-space: nowrap;
+  }
+  .site-header__phone:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+  .site-header__icon, .menu__toggle {
+    display: none; place-items: center; width: 44px; height: 44px; border-radius: var(--radius);
+    color: var(--color-text);
+  }
+  .site-header__icon { background: var(--color-accent); }
+  .site-header__icon:hover { background: var(--color-accent-hover); }
+
+  .menu { display: none; }
+  .menu__toggle { list-style: none; cursor: pointer; border: 2px solid var(--color-text); }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__bars { display: grid; gap: 8px; width: 20px; }
+  .menu__bars span { display: block; height: 2px; background: currentColor; transition: transform var(--dur-fast) var(--ease-out); }
+  .menu[open] .menu__bars span:first-child { transform: translateY(5px) rotate(45deg); }
+  .menu[open] .menu__bars span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    background: var(--color-bg);
+    border-top: 2px solid var(--color-sky);
+    padding: var(--s-3) var(--space) var(--s-4);
+    display: grid; gap: var(--s-3);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+  }
+  .menu__nav a { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 600; min-height: 48px; }
+  .menu__phones { display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: var(--hairline) solid var(--color-line); }
+  .menu__phones a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-l); color: var(--color-deep); text-decoration: none; white-space: nowrap; }
+  .menu__lang { font-size: var(--fs-s); }
+
+  @media (max-width: 1119.98px) {
+    .site-header__nav, .site-header__lang, .site-header__call { display: none; }
+    .site-header__actions { margin-left: auto; gap: var(--s-2); }
+    .menu { display: block; }
+    .menu__toggle { display: grid; }
+    .site-header__logo :global(.logo) { height: 38px; }
+  }
+  @media (max-width: 767.98px) {
+    .site-header__phone { display: none; }
+    .site-header__icon { display: grid; }
+  }
+</style>

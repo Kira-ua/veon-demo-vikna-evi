@@ -1,0 +1,42 @@
+---
+// Fixed bottom bar on phones (W-R010): appears once the first screen is scrolled past.
+// Without scripts it is simply always shown; the page keeps room for it at the bottom.
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone } from "../data/company";
+---
+<nav class="callbar" aria-label="Швидкий зв’язок" data-callbar data-rec="W-R010">
+  <a class="btn btn--call callbar__call" href={mainPhone.href}><PhoneIcon /><span>Подзвонити</span></a>
+  <a class="btn btn--ghost callbar__contacts" href="#contacts">Контакти</a>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-callbar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-hidden");
+    new IntersectionObserver(([e]) => {
+      const past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle("is-hidden", !past);
+      bar.toggleAttribute("inert", !past);
+    }).observe(hero);
+  }
+</script>
+
+<style>
+  .callbar { display: none; }
+  @media (max-width: 767.98px) {
+    .callbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-1);
+      padding: var(--s-1) var(--space) calc(var(--s-1) + env(safe-area-inset-bottom));
+      background: var(--color-bg);
+      border-top: 2px solid var(--color-sky);
+      transition: transform 240ms var(--ease-out);
+    }
+    .callbar .btn { min-height: 48px; padding-inline: 1rem; }
+    .callbar.is-hidden { transform: translateY(110%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .callbar { transition: none; }
+  }
+</style>

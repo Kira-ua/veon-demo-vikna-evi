@@ -1,0 +1,69 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { team, futureNote } from "../data/company";
+// W-F017. Photos: no usable client photos yet; a placeholder sash marked «зображення клієнта».
+---
+<Section id="team" class="section team">
+  <div class="container team__grid">
+    <div class="team__head">
+      <div class="section__head">
+        <h2>Хто приїде до вас</h2>
+        <p class="section__lead">Команда Вікна EVI: від менеджера до монтажника.</p>
+      </div>
+      <FutureLink note={futureNote}>Про компанію</FutureLink>
+    </div>
+
+    <ul class="people" data-rec="W-R008,S-GA-R006">
+      {team.map((p) => (
+        <li class="person">
+          <div class="person__photo" role="img" aria-label="Місце для фото: зображення клієнта">
+            <span class="person__photo-note" aria-hidden="true">зображення клієнта</span>
+          </div>
+          <div class="person__text">
+            <h3 class="person__name">{p.name}</h3>
+            {p.role && <p class="person__role">{p.role}</p>}
+          </div>
+          {p.years && <p class="person__years"><span class="num">{p.years}</span> <span>років досвіду</span></p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .team { background: var(--color-glass); }
+  .team__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5); align-items: start; }
+  .team__head { display: grid; gap: var(--s-2); justify-items: start; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+  .team__head .section__head { margin-bottom: 0; }
+
+  .people { border-top: 2px solid var(--color-text); }
+  .person {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center;
+    padding-block: var(--s-2); border-bottom: var(--hairline) solid var(--color-line);
+  }
+  /* Placeholder photo in the shape of a sash */
+  .person__photo {
+    position: relative; width: 72px; aspect-ratio: 3 / 4;
+    background: var(--color-bg);
+    box-shadow: inset 0 0 0 5px var(--color-bg), inset 0 0 0 6px var(--color-line);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .person__photo-note { font-size: 10px; line-height: 1.15; color: var(--color-muted); text-align: center; padding: 0 8px; }
+  .person__name { font-size: var(--fs-xl); font-weight: 700; }
+  .person__role { color: var(--color-muted); font-size: var(--fs-m); margin-top: .25rem; }
+  .person__years { display: grid; justify-items: end; text-align: right; color: var(--color-deep); font-weight: 600; font-size: var(--fs-s); }
+  .person__years .num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xxl); line-height: 1; letter-spacing: var(--track-display); }
+
+  @media (max-width: 1023.98px) {
+    .team__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .team__head { position: static; }
+  }
+  @media (max-width: 767.98px) {
+    .person { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-2); }
+    .person__photo { width: 56px; }
+    .person__photo-note { font-size: 9px; padding: 0 4px; }
+    .person__years { grid-column: 2; justify-items: start; text-align: left; display: flex; gap: .5rem; align-items: baseline; }
+    .person__years .num { font-size: var(--fs-xl); }
+  }
+</style>

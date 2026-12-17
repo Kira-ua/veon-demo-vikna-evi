@@ -1,0 +1,147 @@
+---
+import Section from "./Section.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone } from "../data/company";
+// Office hours by city: company.contacts.addresses
+const hours = [
+  { city: "Київ", hours: "щодня 10:00–19:00" },
+  { city: "Харків", hours: "пн–сб 9:00–18:00" },
+];
+---
+<Section id="hero" class="hero">
+  <div class="container">
+    <div class="hero__frame" data-frame>
+      <div class="hero__sash hero__sash--main" data-rec="W-R001,W-R005,S-GA-R002">
+        <h1 class="hero__title">Металопластикові вікна та балкони в Києві й Харкові</h1>
+        <p class="hero__lead">Виготовляємо і монтуємо вікна, засклюємо балкони й лоджії, ставимо двері та панорамне скління під ваш розмір.</p>
+      </div>
+      <div class="hero__sash hero__sash--side">
+        <div class="hero__actions" data-rec="W-R002,S-GA-R009">
+          <a class="btn btn--call hero__call" href={mainPhone.href}><PhoneIcon /><span class="hero__call-text"><span>Подзвонити</span> <span class="num">{mainPhone.display}</span></span></a>
+          <a class="btn btn--ghost hero__more" href="#prices">Дізнатися ціни</a>
+        </div>
+        <ul class="hero__hours" aria-label="Години роботи офісів">
+          {hours.map((h) => <li><span class="hero__city">{h.city}</span> <span>{h.hours}</span></li>)}
+        </ul>
+      </div>
+      <ul class="hero__sash hero__values" aria-label="Коротко про умови" data-rec="W-R001">
+        <li><span class="hero__value num">до 10 років</span><span class="hero__label">гарантія</span></li>
+        <li><span class="hero__value num">0%</span><span class="hero__label">розстрочка на 10 місяців</span></li>
+        <li><span class="hero__value num">3–5 днів</span><span class="hero__label">виробництво</span></li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero { padding-block: var(--s-3) var(--s-4); }
+  /* ≥1024: the big sash = H1 + lead on top, a row of three measured values at its foot (same glass);
+     the narrow sash = call actions + office hours. Below 1024: H1 → lead → actions → values, one column. */
+  .hero__frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "main side" "values side";
+    column-gap: var(--frame);
+    row-gap: 0;
+    padding: var(--frame);
+    background: var(--color-bg);
+    outline: var(--hairline) solid var(--color-line);
+    min-height: clamp(28rem, calc(100svh - var(--header-h) - 6rem), 40rem);
+  }
+  /* Crosshair lines of the logo, running past the corners of the frame */
+  .hero__frame::before, .hero__frame::after {
+    content: ""; position: absolute; pointer-events: none; background: var(--color-sky);
+  }
+  .hero__frame::before { left: -2rem; right: -2rem; top: -1px; height: 1px; transform-origin: left center; }
+  .hero__frame::after { top: -2rem; bottom: -2rem; right: -1px; width: 1px; transform-origin: center top; }
+
+  .hero__sash {
+    --bead: 10px;
+    position: relative;
+    margin: 0;
+    background: var(--color-sky);
+    color: var(--color-text);
+    padding: clamp(1.5rem, 0.8rem + 2.4vw, 3rem);
+  }
+  /* Glazing bead: a thin light line inside each pane; parts of one pane share one outline */
+  .hero__sash::after {
+    content: ""; position: absolute; inset: var(--bead); pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--color-bg) 45%, transparent);
+  }
+  .hero__sash--main { grid-area: main; container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s-3); padding-bottom: var(--s-4); }
+  .hero__sash--main::after { bottom: 0; border-bottom: 0; }
+  .hero__sash--side { grid-area: side; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); }
+  .hero__values { grid-area: values; padding-top: 0; }
+  .hero__values::after { top: 0; border-top: 0; }
+
+  .hero__title {
+    font-size: clamp(1.5rem, 10cqi, var(--fs-h1-max));
+    font-weight: 700;
+    line-height: 1.02;
+    overflow-wrap: normal;
+    max-width: 11.5em;
+  }
+  .hero__lead { font-size: var(--fs-m); max-width: 34rem; font-weight: 400; }
+
+  .hero__actions { display: grid; gap: var(--s-2); }
+  .hero__actions .btn { min-width: 0; padding-inline: 1rem; }
+  .hero__more { white-space: normal; }
+  .hero__call { justify-content: flex-start; gap: var(--s-2); min-height: 64px; padding-block: .5rem; }
+  .hero__call-text { display: grid; line-height: 1.2; white-space: nowrap; }
+  .hero__call-text .num { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.125rem, 0.8rem + 1.2vw, 1.5rem); font-variant-numeric: tabular-nums lining-nums; }
+  .hero__more { border-color: var(--color-text); }
+  .hero__more:hover { background: var(--color-text); color: var(--color-sky); }
+
+  .hero__hours { display: grid; gap: var(--s-1); font-size: var(--fs-s); }
+  .hero__hours li { display: grid; padding-top: var(--s-1); border-top: 1px solid var(--color-text); }
+  .hero__city { font-weight: 600; }
+
+  .hero__values { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+  .hero__values li { display: grid; align-content: start; gap: .25rem; padding-top: var(--s-2); position: relative; }
+  /* Dimension line over each value: a hairline with end ticks */
+  .hero__values li::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px;
+    border-inline: 1px solid var(--color-text);
+    background: linear-gradient(var(--color-text), var(--color-text)) center / 100% 1px no-repeat;
+    transform-origin: left center;
+  }
+  .hero__value { font-family: var(--font-display); font-variation-settings: "SHRP" 60; font-weight: 700; font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1.05; letter-spacing: var(--track-display); }
+  .hero__label { font-size: var(--fs-s); font-weight: 600; }
+
+  @media (max-width: 1023.98px) {
+    /* One column, the order of the earlier mobile layout: H1 + lead, then call actions with the values under them */
+    .hero__frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "main" "side" "values"; min-height: 0; }
+    .hero__sash--main { margin-bottom: var(--frame); padding-bottom: clamp(1.5rem, 0.8rem + 2.4vw, 3rem); }
+    .hero__sash--main::after { bottom: var(--bead); border-bottom: 1px solid color-mix(in srgb, var(--color-bg) 45%, transparent); }
+    .hero__sash--side { padding-bottom: var(--s-4); }
+    .hero__sash--side::after { bottom: 0; border-bottom: 0; }
+    .hero__hours { display: none; }
+    .hero__values { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767.98px) {
+    .hero { padding-top: var(--s-2); padding-bottom: var(--s-4); }
+    .hero__frame::before { left: -.75rem; right: -.75rem; }
+    .hero__frame::after { top: -.75rem; bottom: -.75rem; }
+    .hero__sash { --bead: 6px; }
+    .hero__sash--main, .hero__sash--side { gap: var(--s-3); }
+    .hero__sash--side { padding-bottom: var(--s-3); }
+  }
+
+  /* Effect 1 «Рама складається»: only the frame lines move; text and button are in place from the start */
+  @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  :global(.js) .hero__frame::before { animation: draw-x 700ms var(--ease-out) both; }
+  :global(.js) .hero__frame::after { animation: draw-y 700ms var(--ease-out) 120ms both; }
+  :global(.js) .hero__values li::before { animation: draw-x 600ms var(--ease-out) both; }
+  :global(.js) .hero__values li:nth-child(2)::before { animation-delay: 80ms; }
+  :global(.js) .hero__values li:nth-child(3)::before { animation-delay: 160ms; }
+  @media (max-width: 767.98px) {
+    :global(.js) .hero__frame::before { animation-duration: 450ms; }
+    :global(.js) .hero__frame::after { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__frame::before, :global(.js) .hero__frame::after, :global(.js) .hero__values li::before { animation: none; }
+  }
+</style>

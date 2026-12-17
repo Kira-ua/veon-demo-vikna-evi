@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Prices from "../components/Prices.astro";
+import Process from "../components/Process.astro";
+import Systems from "../components/Systems.astro";
+import Team from "../components/Team.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, offices } from "../data/company";
+
+const title = "Металопластикові вікна в Києві та Харкові — Вікна EVI";
+const description = "Пластикові вікна, скління балконів і лоджій, двері та панорамне скління в Києві й Харкові. Гарантія до 10 років, розстрочка 0% до 10 місяців.";
+
+const daily = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Вікна EVI",
+  description,
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  areaServed: ["Київ", "Харків"],
+  location: offices.map((o) => ({
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressLocality: o.city, streetAddress: o.street, addressCountry: "UA" },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: o.city === "Харків" ? daily.slice(0, 6) : daily,
+      opens: o.city === "Харків" ? "09:00" : "10:00",
+      closes: o.city === "Харків" ? "18:00" : "19:00",
+    },
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Prices />
+  <Process />
+  <Systems />
+  <Team />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

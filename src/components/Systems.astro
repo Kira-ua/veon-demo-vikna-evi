@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { systems, futureNote } from "../data/company";
+---
+<Section id="systems" class="section systems">
+  <div class="container">
+    <div class="systems__top">
+      <div class="section__head">
+        <h2>Профільні системи</h2>
+        <p class="section__lead">Профіль — основа рами вікна. Марки і серії, з якими ми працюємо.</p>
+      </div>
+      <FutureLink note={futureNote} class="systems__more">Профільні системи детально</FutureLink>
+    </div>
+    <ul class="brands">
+      {systems.map((s) => (
+        <li class="brand">
+          <h3 class="brand__name">{s.brand}</h3>
+          <ul class="brand__series">
+            {s.series.map((x) => <li>{x}</li>)}
+          </ul>
+          <p class="brand__country">{s.country}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .systems__top { display: flex; justify-content: space-between; align-items: end; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-5); }
+  .systems__top .section__head { margin-bottom: 0; }
+  .systems__top :global(.systems__more) { font-size: var(--fs-s); }
+  .brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--color-text); }
+  .brand { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: var(--s-3); padding: var(--s-4) var(--s-4) var(--s-2) 0; }
+  .brand + .brand { border-left: var(--hairline) solid var(--color-line); padding-left: var(--s-4); }
+  .brand__name { font-size: var(--fs-xxl); font-weight: 700; }
+  .brand__series { display: grid; gap: var(--s-1); align-content: start; }
+  .brand__country { align-self: end; }
+  .brand__series li { font-size: var(--fs-l); font-weight: 400; font-variant-numeric: tabular-nums; padding-bottom: var(--s-1); border-bottom: var(--hairline) solid var(--color-line); }
+  .brand__country { color: var(--color-muted); font-size: var(--fs-s); }
+
+  @media (max-width: 767.98px) {
+    .systems__top { margin-bottom: var(--s-4); }
+    .brands { grid-template-columns: minmax(0, 1fr); }
+    .brand { padding: var(--s-3) 0; }
+    .brand + .brand { border-left: 0; border-top: var(--hairline) solid var(--color-line); padding-left: 0; }
+  }
+</style>

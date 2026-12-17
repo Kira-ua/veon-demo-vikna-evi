@@ -1,0 +1,117 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, offices, mapHref } from "../data/company";
+const cities = ["Київ", "Харків"] as const;
+const formNote = "Онлайн-заявка з’явиться в повній версії сайту";
+---
+<Section id="contacts" class="section contacts on-night">
+  <div class="container">
+    <div class="section__head contacts__head">
+      <h2>Київ і Харків: телефони та офіси</h2>
+    </div>
+
+    <div class="contacts__grid">
+      <ul class="phones" data-rec="W-R005" aria-label="Телефони">
+        {phones.map((p) => <li><a class="phones__link num" href={p.href}>{p.display}</a></li>)}
+      </ul>
+
+      <div class="cities" data-rec="W-R005">
+        {cities.map((c) => (
+          <div class="city">
+            <h3 class="city__name">{c}</h3>
+            <ul class="city__offices">
+              {offices.filter((o) => o.city === c).map((o) => (
+                <li class="office">
+                  <p class="office__street">{o.street}{o.note && <span>, {o.note}</span>}</p>
+                  <p class="office__hours">{o.hours}</p>
+                  <a class="office__map" href={mapHref(o)} target="_blank" rel="noopener noreferrer">Карта<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="request" data-rec="W-R006">
+        <h3 class="request__title">Заявка онлайн</h3>
+        <div class="request__fields">
+          <div class="field">
+            <label for="req-name">Ваше ім’я</label>
+            <input id="req-name" name="name" type="text" autocomplete="name" disabled />
+          </div>
+          <div class="field">
+            <label for="req-phone">Телефон *</label>
+            <input id="req-phone" name="phone" type="tel" autocomplete="tel" disabled />
+          </div>
+        </div>
+        <FutureLink note={formNote} class="request__submit">Надіслати</FutureLink>
+        <p class="request__hint">{formNote}. Зараз найшвидше подзвонити.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contacts { background: var(--color-night); color: var(--color-on-night); padding-bottom: var(--s-5); }
+  .contacts__head { max-width: 52rem; }
+  .contacts__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "phones cities" "request cities";
+    gap: var(--s-5) var(--s-5);
+  }
+  .phones { grid-area: phones; display: grid; gap: var(--s-1); }
+  .phones__link {
+    display: inline-flex; align-items: center; min-height: 48px;
+    font-family: var(--font-display); font-variation-settings: "SHRP" 60; font-weight: 700;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem); letter-spacing: var(--track-display);
+    color: var(--color-on-night); text-decoration: none; white-space: nowrap;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left bottom / 0 3px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+  }
+  .phones__link:hover { background-size: 100% 3px; }
+
+  .cities { grid-area: cities; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-content: start; }
+  .city { border-top: 2px solid var(--color-on-night-muted); padding-top: var(--s-3); }
+  .city__name { font-size: var(--fs-xl); margin-bottom: var(--s-3); }
+  .city__offices { display: grid; gap: var(--s-4); }
+  .office { display: grid; gap: .25rem; justify-items: start; }
+  .office__street { font-weight: 600; }
+  .office__hours { color: var(--color-on-night-muted); font-size: var(--fs-s); }
+  .office__map {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--color-on-night); font-weight: 600; font-size: var(--fs-s);
+    text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .3em;
+  }
+  .office__map:hover { color: var(--color-on-night-muted); }
+
+  .request {
+    grid-area: request; display: grid; gap: var(--s-2); justify-items: start;
+    padding: var(--s-3); outline: var(--hairline) solid color-mix(in srgb, var(--color-on-night-muted) 45%, transparent);
+  }
+  .request__title { font-size: var(--fs-l); }
+  .request__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); width: 100%; }
+  .field { display: grid; gap: .375rem; min-width: 0; }
+  .field label { font-size: var(--fs-s); color: var(--color-on-night-muted); }
+  .field input {
+    width: 100%; height: 52px; padding: 0 1rem; border-radius: var(--radius);
+    font: 400 var(--fs-m) var(--font-body); color: var(--color-text);
+    background: color-mix(in srgb, var(--color-bg) 92%, var(--color-night)); border: 1px solid var(--color-on-night-muted);
+    cursor: not-allowed;
+  }
+  .field input:disabled { color: var(--color-muted); border-style: dashed; }
+  .request :global(.request__submit) {
+    min-height: 48px; padding: 0 1.5rem; border-radius: var(--radius);
+    border: 2px dashed var(--color-on-night-muted); color: var(--color-on-night-muted);
+    font-weight: 600; text-decoration: none; cursor: not-allowed;
+  }
+  .request__hint { font-size: var(--fs-s); color: var(--color-on-night-muted); }
+
+  @media (max-width: 1023.98px) {
+    .contacts__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "phones" "cities" "request"; gap: var(--s-4); }
+  }
+  @media (max-width: 767.98px) {
+    .cities { grid-template-columns: minmax(0, 1fr); }
+    .request__fields { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

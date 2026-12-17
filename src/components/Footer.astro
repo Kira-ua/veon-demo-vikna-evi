@@ -1,0 +1,51 @@
+---
+// Footer: a thin closing line under the night contacts block — no copy of phones and offices from #contacts.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, socials, futureNote } from "../data/company";
+const sections = ["Ремонт вікон", "Комплектуючі", "Відгуки", "Блог", "Відео", "Політика конфіденційності"];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-night" data-rec="W-R003">
+  <div class="container site-footer__row">
+    <a class="site-footer__logo" href="#hero" aria-label="Вікна EVI — на початок сторінки"><Logo tone="dark" /></a>
+    <nav class="site-footer__nav" aria-label="Розділи сайту">
+      <ul class="site-footer__sections">
+        {sections.map((s) => <li><FutureLink note={futureNote}>{s}</FutureLink></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__base">
+    <p>© {year} Вікна EVI</p>
+    <a class="site-footer__phone num" href={mainPhone.href}>{mainPhone.display}</a>
+    <ul class="site-footer__social" aria-label="Соцмережі">
+      {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-night); color: var(--color-on-night); padding-block: 0 var(--s-4); }
+  .site-footer__row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding-top: var(--s-4); border-top: var(--hairline) solid color-mix(in srgb, var(--color-on-night-muted) 40%, transparent);
+  }
+  .site-footer__logo { display: inline-block; }
+  .site-footer__sections { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); font-size: var(--fs-s); }
+  .site-footer__base {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4);
+    margin-top: var(--s-3); font-size: var(--fs-s); color: var(--color-on-night-muted);
+  }
+  .site-footer__phone {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--font-display); font-weight: 600; color: var(--color-on-night); text-decoration: none;
+  }
+  .site-footer__phone:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .site-footer__social { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin-left: auto; }
+  .site-footer__social a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-on-night-muted); text-decoration: underline; text-underline-offset: .25em; }
+  .site-footer__social a:hover { color: var(--color-on-night); }
+  @media (max-width: 767.98px) {
+    .site-footer { padding-bottom: calc(var(--s-4) + var(--bar-h)); }
+    .site-footer__social { margin-left: 0; }
+  }
+</style>

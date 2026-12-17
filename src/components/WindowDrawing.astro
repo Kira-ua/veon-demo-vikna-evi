@@ -1,0 +1,52 @@
+---
+// Window drawn to scale in millimetres. Every drawing shares the same viewBox width,
+// so drawings rendered at the same CSS width share one scale (1 unit = 1 mm).
+interface Props { w: number; h: number; title: string; }
+const { w, h, title } = Astro.props;
+
+const L = 250;          // room for the vertical dimension
+const T = 250;          // room for the horizontal dimension
+const R = 70;
+const B = 40;
+const VBW = 1620;       // fixed for every drawing: L + 1300 + R
+const x0 = L;
+const y0 = T;
+const profile = 70;     // frame profile drawn at 70 mm
+const dimH = y0 - 130;  // horizontal dimension line
+const dimV = x0 - 130;  // vertical dimension line
+const tick = 34;
+---
+<svg class="drawing__svg" viewBox={`0 0 ${VBW} ${h + T + B}`} role="img" aria-label={title} preserveAspectRatio="xMinYMax meet">
+  <g class="dw-frame">
+    <rect x={x0} y={y0} width={w} height={h} />
+    <rect class="dw-glass" x={x0 + profile} y={y0 + profile} width={w - 2 * profile} height={h - 2 * profile} />
+    <path class="dw-glint" d={`M${x0 + profile + 90} ${y0 + profile + 260}l170 -170 M${x0 + profile + 90} ${y0 + profile + 370}l280 -280`} />
+  </g>
+  <g class="dw-dim dw-dim--h">
+    <path class="dw-ext" d={`M${x0} ${y0 - 20}V${dimH - 40} M${x0 + w} ${y0 - 20}V${dimH - 40}`} />
+    <path class="dw-line" d={`M${x0} ${dimH}H${x0 + w}`} />
+    <path class="dw-tick" d={`M${x0 - tick} ${dimH + tick}l${2 * tick} ${-2 * tick} M${x0 + w - tick} ${dimH + tick}l${2 * tick} ${-2 * tick}`} />
+    <text class="dw-num" x={x0 + w / 2} y={dimH - 34} text-anchor="middle">{w}</text>
+  </g>
+  <g class="dw-dim dw-dim--v">
+    <path class="dw-ext" d={`M${x0 - 20} ${y0}H${dimV - 40} M${x0 - 20} ${y0 + h}H${dimV - 40}`} />
+    <path class="dw-line" d={`M${dimV} ${y0}V${y0 + h}`} />
+    <path class="dw-tick" d={`M${dimV - tick} ${y0 + tick}l${2 * tick} ${-2 * tick} M${dimV - tick} ${y0 + h + tick}l${2 * tick} ${-2 * tick}`} />
+    <text class="dw-num" x={dimV - 34} y={y0 + h / 2} text-anchor="middle" transform={`rotate(-90 ${dimV - 34} ${y0 + h / 2})`}>{h}</text>
+  </g>
+</svg>
+
+<style>
+  .drawing__svg { width: 100%; height: auto; overflow: visible; }
+  .dw-frame rect:first-child { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 6; }
+  .dw-glass { fill: color-mix(in srgb, var(--color-sky) 38%, var(--color-bg)); stroke: var(--color-text); stroke-width: 3; }
+  .dw-glint { fill: none; stroke: var(--color-bg); stroke-width: 10; stroke-linecap: round; opacity: .9; }
+  .dw-ext { fill: none; stroke: var(--color-deep); stroke-width: 3; opacity: .55; }
+  .dw-line, .dw-tick { fill: none; stroke: var(--color-deep); stroke-width: 4; }
+  .dw-num {
+    fill: var(--color-deep); font-family: var(--font-display); font-weight: 600; font-size: 92px;
+    font-variant-numeric: tabular-nums; dominant-baseline: auto;
+  }
+  .dw-dim--h .dw-line, .dw-dim--h .dw-tick { transform-box: fill-box; transform-origin: center; }
+  .dw-dim--v .dw-line, .dw-dim--v .dw-tick { transform-box: fill-box; transform-origin: center; }
+</style>

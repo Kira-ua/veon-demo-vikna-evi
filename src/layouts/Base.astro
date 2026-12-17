@@ -3,6 +3,7 @@ import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/ui.css";
+import geologicaCyr from "../assets/fonts/geologica-cyrillic-shrp-normal.woff2?url";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
@@ -20,7 +21,7 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <meta property="og:locale" content="uk_UA" />
-    <link rel="preload" href="/fonts/geologica-cyrillic-shrp-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top">
